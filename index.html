@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LE55 Fine Jewelry</title>
+<meta name="claude:search" content="Прототип интернет-магазина ювелирного бренда LE55 с лабораторными бриллиантами. Главная страница, карточка пусет с выбором металла и веса, корзина-шторка, оформление заказа и переключатель русского и английского языка. Белый минималистичный стиль европейского ювелирного дома, тонкий красный логотип, шрифт с засечками.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Inter:wght@300;400;500&family=Jost:wght@200;300&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#111;--mut:#777;--line:#E8E8E8;--soft:#F8F9FA;--red:#C8383A;--hov:#333;--serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;--sans:Inter,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);font-weight:300;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.08;margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:1px solid var(--ink);background:var(--ink);color:#fff;font:400 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:background .25s}
+.btn:hover{background:var(--hov)}
+.btn.ghost{background:transparent;color:var(--ink)}.btn.ghost:hover{background:var(--soft)}
+.btn.full{width:100%}
+.cap{font:400 11px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.note{font-size:12px;color:var(--mut)}
+:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.view{display:none}.view.on{display:block;animation:fade .5s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.ann{background:#111;color:#fff;text-align:center;padding:9px 12px;font-size:10px}
+header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
+.bar{display:grid;grid-template-columns:1fr auto;align-items:center;height:64px}
+.logo{display:inline-flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--red)}
+.logo svg{display:block;height:24px;width:auto}
+.logo span{font:300 7px/1 var(--sans);letter-spacing:.42em;color:var(--ink);padding-left:.42em}
+.links{display:none}
+.icons{display:flex;align-items:center;gap:2px}
+.ic{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;cursor:pointer;position:relative;padding:0}
+.ic svg{width:21px;height:21px;fill:none;stroke:#111;stroke-width:1.1}
+.ic.on svg{fill:#111}
+.badge{position:absolute;top:6px;right:4px;min-width:16px;height:16px;border-radius:8px;background:#111;color:#fff;font:500 9px/16px var(--sans);text-align:center;padding:0 4px}
+.badge:empty{display:none}
+.lang{white-space:nowrap;font:400 11px/1 var(--sans);letter-spacing:.14em;width:auto;padding:0 8px}
+.lang b{font-weight:500}.lang i{font-style:normal;color:var(--mut)}
+@media(min-width:900px){
+ .bar{grid-template-columns:1fr auto 1fr;height:84px}
+ .links{display:flex;gap:30px}
+ .links a{text-decoration:none;font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:8px 0;border-bottom:1px solid transparent}
+ .links a:hover{border-color:#111}
+ .bar .logo{grid-column:2;grid-row:1}
+ .links{grid-column:1;grid-row:1}
+ .icons{grid-column:3;justify-self:end}
+ .logo svg{height:30px}
+ .menu-btn{display:none}
+}
+</style>
+<div class="ann cap" data-t="ann">LE55 FINE JEWELRY | WORLDWIDE INQUIRIES</div>
+<header>
+ <div class="wrap bar">
+  <a class="logo" href="#home" aria-label="LE55 — главная">
+   <svg viewBox="-2 -2 260 84" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M6 4V76H40M56 4H96M58 4V76H96M58 40H91M175 4H141L137 41A23.5 23.5 0 1 1 136 64M247 4H213L209 41A23.5 23.5 0 1 1 208 64"/></svg>
+   <span>FINE JEWELRY</span>
+  </a>
+  <nav class="links">
+   <a href="#studs" data-t="nav_j">Украшения</a>
+   <a href="#guide" data-t="nav_g">О бриллиантах</a>
+   <a href="#bespoke" data-t="nav_b">Bespoke</a>
+  </nav>
+  <div class="icons">
+   <button class="ic lang" id="langBtn" aria-label="Language"></button>
+   <button class="ic" id="wishTop" aria-label="Wishlist"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></svg><span class="badge" id="wishN"></span></button>
+   <button class="ic" id="bagBtn" aria-label="Bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg><span class="badge" id="bagN"></span></button>
+   <button class="ic menu-btn" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+  </div>
+ </div>
+</header>
+
+<style>
+.hero{display:grid;background:var(--soft)}
+.hero-pic{aspect-ratio:4/4.2;overflow:hidden;background:#EEF0F2}
+.hero-pic svg{width:100%;height:100%;display:block}
+.hero-txt{padding:40px 22px 52px;text-align:center;background:#fff}
+.hero-txt h1{font-size:clamp(38px,9vw,64px);margin:14px 0 14px}
+.hero-txt p{font-family:var(--serif);font-size:20px;color:#444;margin:0 0 28px}
+@media(min-width:900px){.hero{grid-template-columns:1.25fr 1fr}.hero-pic{aspect-ratio:auto;height:min(78vh,720px)}.hero-txt{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:60px}}
+.sec{padding:76px 0}
+.sec.soft{background:var(--soft)}
+.ctr{text-align:center;max-width:660px;margin:0 auto}
+.ctr h2,.h2{font-size:clamp(30px,6vw,46px);margin:12px 0 22px}
+.ctr p{font-family:var(--serif);font-size:20px;line-height:1.55;color:#333;margin:0 0 14px}
+.feat{display:grid;gap:28px;margin-top:40px;align-items:center}
+.feat a.pic{display:block;background:#F2F3F4;aspect-ratio:1;overflow:hidden}
+.feat a.pic svg{width:100%;height:100%;display:block;transition:transform .8s}
+.feat a.pic:hover svg{transform:scale(1.04)}
+.feat h3{font-size:30px;margin:8px 0}
+@media(min-width:900px){.feat{grid-template-columns:1.2fr 1fr;gap:64px}}
+.facts{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:40px}
+.facts div{background:#fff;padding:30px 24px}
+.facts h3{font-size:24px;margin:10px 0 8px}
+.facts p{margin:0;color:#555}
+.facts .n{font-family:var(--serif);font-size:44px;line-height:1;color:var(--red);font-weight:300}
+@media(min-width:760px){.facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.band{background:#111;color:#fff}
+.band .ctr p{color:#ccc}
+.band .btn{background:#fff;color:#111;border-color:#fff}.band .btn:hover{background:#e9e9e9}
+</style>
+<main>
+<section class="view" id="v-home">
+ <div class="hero">
+  <div class="hero-pic" id="heroPic"></div>
+  <div class="hero-txt">
+   <div class="cap">LE55 FINE JEWELRY</div>
+   <h1 data-t="hero_h">Искусство бриллиантов на каждый день</h1>
+   <p data-t="hero_p">Бриллианты, которые становятся частью вашей истории.</p>
+   <a class="btn" href="#studs" data-t="hero_b">Смотреть коллекцию</a>
+  </div>
+ </div>
+ <div class="sec">
+  <div class="wrap ctr">
+   <h2 data-t="ph_h">Бриллианты — это повседневность</h2>
+   <p data-t="ph_1"></p>
+   <p data-t="ph_2"></p>
+  </div>
+ </div>
+ <div class="sec soft">
+  <div class="wrap">
+   <div class="ctr"><h2 data-t="sel_h">The LE55 Selection</h2><p data-t="sel_s"></p></div>
+   <div class="feat">
+    <a class="pic" href="#studs" id="featPic" aria-label="Studs"></a>
+    <div>
+     <div class="cap" data-t="p_cat">Серьги</div>
+     <h3 data-t="p_name"></h3>
+     <p class="note" data-t="p_line"></p>
+     <p style="font-size:17px;margin:14px 0 26px" id="featPrice"></p>
+     <a class="btn" href="#studs" data-t="view">Подробнее</a>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="sec">
+  <div class="wrap">
+   <div class="ctr"><h2 data-t="lab_h">Лабораторные бриллианты</h2></div>
+   <div class="facts" id="facts"></div>
+   <p style="text-align:center;margin-top:30px"><a class="btn ghost" href="#guide" data-t="lab_b">Diamond Guide</a></p>
+  </div>
+ </div>
+ <div class="sec band">
+  <div class="wrap ctr">
+   <div class="cap" data-t="bes_s">Создано только для вас</div>
+   <h2>Bespoke by LE55</h2>
+   <p data-t="bes_p"></p>
+   <a class="btn" href="#bespoke" data-t="bes_b">Запросить консультацию</a>
+  </div>
+ </div>
+</section>
+
+<style>
+.pdp{display:grid;gap:0}
+.gal{position:relative;background:#F2F3F4}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:1;cursor:zoom-in}
+.slide svg{width:100%;height:100%;display:block}
+.dots{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:4px}
+.dots button{width:28px;height:28px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.dots button::after{content:"";width:6px;height:6px;border-radius:50%;background:#bbb}
+.dots button.on::after{background:#111}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:rgba(255,255,255,.8);cursor:pointer;display:none;font-size:20px}
+.arrow.l{left:10px}.arrow.r{right:10px}
+.info{padding:28px 20px 50px}
+.info h1{font-size:clamp(30px,6vw,40px);margin:10px 0 8px}
+.price{font-size:19px;font-weight:400;margin:16px 0 4px}
+.opt{margin:26px 0 0}
+.opt .lab{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.opt .lab span{color:var(--mut);text-transform:none;letter-spacing:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:13px;display:inline-flex;align-items:center;gap:8px}
+.chip.on{border-color:#111}
+.sw{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.acts{display:grid;gap:10px;margin-top:30px}
+.specs{margin:34px 0 0;border-top:1px solid var(--line)}
+.specs div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.specs dt{color:var(--mut)}.specs dd{margin:0;text-align:right}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:18px 0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:18px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 18px;color:#555}
+@media(min-width:900px){.pdp{grid-template-columns:1.3fr 1fr;max-width:1240px;margin:0 auto;padding:40px 20px;gap:60px}.info{padding:10px 0}.arrow{display:block}.gal{position:sticky;top:110px;align-self:start}}
+.zoom{position:fixed;inset:0;z-index:60;background:#fff;display:none;overflow:auto}
+.zoom.on{display:block}
+.zoom svg{width:180%;max-width:1800px;display:block;margin:0 auto}
+.zoom .ic{position:fixed;top:12px;right:12px;background:#fff}
+</style>
+<section class="view" id="v-studs">
+ <div class="pdp">
+  <div class="gal">
+   <div class="track" id="track"></div>
+   <button class="arrow l" id="prev" aria-label="Previous">‹</button>
+   <button class="arrow r" id="next" aria-label="Next">›</button>
+   <div class="dots" id="dots"></div>
+  </div>
+  <div class="info">
+   <div class="cap">LE55 · <span data-t="p_cat">Серьги</span></div>
+   <h1 data-t="p_name"></h1>
+   <div class="note" id="pSub"></div>
+   <div class="price" id="pPrice"></div>
+   <div class="note" data-t="sample">Цены, сроки и условия — примерные, для макета.</div>
+   <div class="opt"><div class="lab"><b data-t="o_metal">Металл</b><span id="mName"></span></div><div class="chips" id="metals"></div></div>
+   <div class="opt"><div class="lab"><b data-t="o_ct">Общий вес</b><span data-t="o_ct2">два камня в паре</span></div><div class="chips" id="carats"></div></div>
+   <div class="acts">
+    <button class="btn full" id="addBtn" data-t="add">Добавить в корзину</button>
+    <button class="btn ghost full" id="wishBtn"></button>
+   </div>
+   <dl class="specs" id="specs"></dl>
+   <div style="margin-top:10px" id="accs"></div>
+  </div>
+ </div>
+ <div class="zoom" id="zoom"><button class="ic" id="zoomX" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div id="zoomIn"></div></div>
+</section>
+
+<style>
+.page{max-width:760px;margin:0 auto;padding:56px 20px 80px}
+.page h1{font-size:clamp(34px,7vw,50px);margin:10px 0 24px}
+.c4{display:grid;gap:16px;margin:30px 0}
+.c4 div{border-top:1px solid #111;padding-top:14px}
+.c4 b{font-family:var(--serif);font-weight:400;font-size:26px;display:block;margin-bottom:4px}
+.c4 p{margin:0;color:#555}
+@media(min-width:700px){.c4{grid-template-columns:1fr 1fr;gap:32px}}
+.cmp{width:100%;border-collapse:collapse;font-size:14px}
+.cmp th,.cmp td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line)}
+.cmp th{font-weight:400;color:var(--mut)}
+</style>
+<section class="view" id="v-guide">
+ <div class="page">
+  <div class="cap">Diamond Guide</div>
+  <h1 data-t="g_h">Лабораторный бриллиант — это бриллиант</h1>
+  <p class="lead" data-t="g_p" style="font-family:var(--serif);font-size:20px"></p>
+  <div class="c4" id="c4"></div>
+  <table class="cmp"><thead><tr><th></th><th data-t="g_lab">Лабораторный</th><th data-t="g_nat">Природный</th></tr></thead><tbody id="cmpB"></tbody></table>
+ </div>
+</section>
+
+<style>
+.form{display:grid;gap:14px}
+.fld{display:grid;gap:6px}
+.fld label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#444}
+.fld input,.fld select,.fld textarea{width:100%;min-height:50px;border:1px solid #d6d6d6;background:#fff;padding:12px 14px;border-radius:0;appearance:none}
+.fld textarea{min-height:96px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:#111}
+.fld.err input,.fld.err select{border-color:var(--red)}
+.fld .e{font-size:12px;color:var(--red);display:none}.fld.err .e{display:block}
+.row2{display:grid;gap:14px}
+@media(min-width:600px){.row2{grid-template-columns:1fr 1fr}}
+.ok{border:1px solid var(--line);background:var(--soft);padding:18px;display:none}
+.ok.on{display:block}
+</style>
+<section class="view" id="v-bespoke">
+ <div class="page">
+  <div class="cap" data-t="bes_s">Создано только для вас</div>
+  <h1>Bespoke by LE55</h1>
+  <p style="font-family:var(--serif);font-size:20px" data-t="bes_p"></p>
+  <form class="form" id="besForm" novalidate style="margin-top:30px">
+   <div class="row2">
+    <div class="fld"><label for="b_n" data-t="f_fn">Имя</label><input id="b_n" required autocomplete="name"><span class="e" data-t="req"></span></div>
+    <div class="fld"><label for="b_p" data-t="f_ph">Телефон</label><input id="b_p" type="tel" required autocomplete="tel" placeholder="+7"><span class="e" data-t="req"></span></div>
+   </div>
+   <div class="fld"><label for="b_m" data-t="b_msg">Что вы хотите создать?</label><textarea id="b_m"></textarea></div>
+   <button class="btn" data-t="bes_b">Запросить консультацию</button>
+   <div class="ok" id="besOk" data-t="b_ok"></div>
+  </form>
+ </div>
+</section>
+
+<style>
+.co{max-width:1240px;margin:0 auto;padding:36px 20px 80px;display:grid;gap:34px}
+.co h1{font-size:clamp(32px,6vw,44px)}
+.step{border-top:1px solid #111;padding-top:18px}
+.step h2{font-size:24px;margin:0 0 18px;display:flex;gap:12px;align-items:baseline}
+.step h2 i{font-style:normal;font:400 12px var(--sans);color:var(--mut)}
+.radio{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);padding:16px;cursor:pointer;margin-bottom:8px}
+.radio:has(input:checked){border-color:#111}
+.radio input{width:18px;height:18px;margin:2px 0 0;accent-color:#111;flex:none}
+.radio b{font-weight:400;display:block}
+.radio small{color:var(--mut);font-size:13px}
+.radio .r{display:block;font-size:13px;margin-top:4px;color:#111}
+.sum{background:var(--soft);padding:24px 20px;align-self:start}
+.sum h2{font-size:26px;margin-bottom:16px}
+.li{display:grid;grid-template-columns:72px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
+.li .th{aspect-ratio:1;background:#fff}
+.li .th svg{width:100%;height:100%;display:block}
+.li small{color:var(--mut);display:block}
+.tot div{display:flex;justify-content:space-between;padding:6px 0;font-size:14px}
+.tot .big{font-size:18px;font-weight:400;border-top:1px solid #ccc;margin-top:8px;padding-top:14px}
+.rev{font-size:14px;color:#444;margin:14px 0 0;display:grid;gap:4px}
+@media(min-width:960px){.co{grid-template-columns:1.4fr 1fr;gap:70px}.sum{position:sticky;top:110px;padding:32px}}
+</style>
+<section class="view" id="v-checkout">
+ <div class="co">
+  <form class="form" id="coForm" novalidate>
+   <div><div class="cap">LE55</div><h1 data-t="co_h">Оформление заказа</h1><p class="note" data-t="co_guest">Регистрация не обязательна.</p></div>
+   <div class="step"><h2><i>01</i><span data-t="s1">Контакты</span></h2>
+    <div class="form">
+     <div class="row2">
+      <div class="fld"><label for="fn" data-t="f_fn"></label><input id="fn" required autocomplete="given-name"><span class="e" data-t="req"></span></div>
+      <div class="fld"><label for="ln" data-t="f_ln"></label><input id="ln" required autocomplete="family-name"><span class="e" data-t="req"></span></div>
+     </div>
+     <div class="row2">
+      <div class="fld"><label for="em">Email</label><input id="em" type="email" required autocomplete="email" inputmode="email"><span class="e" data-t="req_em"></span></div>
+      <div class="fld"><label for="ph" data-t="f_ph"></label><input id="ph" type="tel" required autocomplete="tel" placeholder="+7 7__ ___ __ __"><span class="e" data-t="req"></span></div>
+     </div>
+    </div>
+   </div>
+   <div class="step"><h2><i>02</i><span data-t="s2">Адрес доставки</span></h2>
+    <div class="form">
+     <div class="fld"><label for="cn" data-t="f_cn"></label><select id="cn" autocomplete="country"></select></div>
+     <div class="row2">
+      <div class="fld"><label for="ci" data-t="f_ci"></label><input id="ci" required autocomplete="address-level2"><span class="e" data-t="req"></span></div>
+      <div class="fld"><label for="zp" data-t="f_zp"></label><input id="zp" autocomplete="postal-code" inputmode="numeric"></div>
+     </div>
+     <div class="fld"><label for="st" data-t="f_st"></label><input id="st" required autocomplete="address-line1"><span class="e" data-t="req"></span></div>
+     <div class="fld"><label for="ap" data-t="f_ap"></label><input id="ap" autocomplete="address-line2"></div>
+     <div class="fld"><label for="nt" data-t="f_nt"></label><textarea id="nt"></textarea></div>
+    </div>
+   </div>
+   <div class="step"><h2><i>03</i><span data-t="s3">Способ доставки</span></h2><div id="ship"></div></div>
+   <div class="step"><h2><i>04</i><span data-t="s4">Оплата</span></h2>
+    <label class="radio"><input type="radio" name="pay" value="card" checked><span><b data-t="pay_c"></b><small data-t="pay_cs"></small></span></label>
+    <label class="radio"><input type="radio" name="pay" value="wallet"><span><b>Apple Pay / Google Pay</b><small data-t="pay_ws"></small></span></label>
+    <label class="radio"><input type="radio" name="pay" value="link"><span><b data-t="pay_l"></b><small data-t="pay_ls"></small></span></label>
+    <p class="note" data-t="pay_sec"></p>
+   </div>
+  </form>
+  <aside class="sum">
+   <h2 data-t="s5">Ваш заказ</h2>
+   <div id="coItems"></div>
+   <div class="tot" id="coTot"></div>
+   <div class="rev" id="coRev"></div>
+   <button class="btn full" id="payBtn" style="margin-top:22px" data-t="pay_b">Оформить и оплатить</button>
+   <p class="note" style="margin:12px 0 0" data-t="cur">Валюта списания: KZT (тенге).</p>
+  </aside>
+ </div>
+</section>
+
+<section class="view" id="v-thanks">
+ <div class="page" style="text-align:center">
+  <svg viewBox="0 0 60 60" width="56" fill="none" stroke="#111" stroke-width="1"><circle cx="30" cy="30" r="28"/><path d="M19 31l7 7 15-16"/></svg>
+  <h1 data-t="th_h">Спасибо за заказ</h1>
+  <div class="cap" data-t="th_n">Номер заказа</div>
+  <p style="font-family:var(--serif);font-size:32px;margin:6px 0 24px" id="ordNo"></p>
+  <p style="max-width:520px;margin:0 auto 30px;color:#555" data-t="th_p"></p>
+  <a class="btn" href="#home" data-t="cont">Продолжить покупки</a>
+ </div>
+</section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:50px 0 40px;margin-top:0}
+.fgrid{display:grid;gap:30px}
+.fgrid nav{display:grid;gap:10px}
+.fgrid nav a{text-decoration:none;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+@media(min-width:800px){.fgrid{grid-template-columns:1fr 1fr 1fr}}
+.scrim{position:fixed;inset:0;background:rgba(17,17,17,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;right:0;width:min(440px,92vw);background:#fff;z-index:50;transform:translateX(100%);transition:transform .35s ease;display:flex;flex-direction:column}
+.drawer.left{right:auto;left:0;transform:translateX(-100%)}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:flex-start;padding:22px 22px 18px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:34px;margin-top:8px}
+.db{flex:1;overflow:auto;padding:0 22px}
+.df{border-top:1px solid var(--line);padding:20px 22px calc(20px + env(safe-area-inset-bottom));display:grid;gap:10px}
+.bi{display:grid;grid-template-columns:92px 1fr 32px;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.bi .th{aspect-ratio:1;background:#F2F3F4}.bi .th svg{width:100%;height:100%;display:block}
+.bi h3{font-size:20px;margin-bottom:4px}
+.bi small{display:block;color:#555;font-size:13px}
+.bi .pr{font-weight:400;margin:8px 0}
+.qty{display:inline-grid;grid-template-columns:40px 40px 40px;border:1px solid var(--line);height:40px}
+.qty button{border:0;background:none;cursor:pointer;font-size:16px}
+.qty span{display:grid;place-items:center;border-left:1px solid var(--line);border-right:1px solid var(--line);font-size:14px}
+.rm{width:32px;height:32px;border:0;background:none;cursor:pointer;font-size:18px}
+.st{display:flex;justify-content:space-between;font-size:16px}
+.st b{font-weight:400;font-size:18px}
+.mn a{display:block;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;font-family:var(--serif);font-size:26px}
+.modal{position:fixed;inset:0;z-index:70;display:none;place-items:center;padding:20px;background:rgba(17,17,17,.45)}
+.modal.on{display:grid}
+.modal>div{background:#fff;max-width:460px;width:100%;padding:30px 24px}
+.modal h2{font-size:28px;margin-bottom:12px}
+.modal p{color:#555;margin:0 0 22px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:#111;color:#fff;padding:14px 20px;font-size:13px;z-index:80;opacity:0;transition:transform .3s,opacity .3s}
+.toast.on{transform:translate(-50%,0);opacity:1}
+</style>
+<footer>
+ <div class="wrap fgrid">
+  <div><a class="logo" href="#home" style="align-items:flex-start"><svg viewBox="-2 -2 260 84" fill="none" stroke="currentColor" stroke-width="3.2" style="height:22px"><path d="M6 4V76H40M56 4H96M58 4V76H96M58 40H91M175 4H141L137 41A23.5 23.5 0 1 1 136 64M247 4H213L209 41A23.5 23.5 0 1 1 208 64"/></svg></a><p class="note" data-t="f_tag" style="margin-top:14px"></p></div>
+  <nav><a href="#studs" data-t="nav_j"></a><a href="#guide" data-t="nav_g"></a><a href="#bespoke" data-t="nav_b"></a></nav>
+  <div><p class="note" data-t="sample"></p><p class="note">© 2026 LE55 Fine Jewelry</p></div>
+ </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="bag" aria-label="Bag">
+ <div class="dh"><div><div class="cap" data-t="bag_h">Корзина</div><h2 id="bagCount"></h2></div><button class="ic" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+ <div class="db" id="bagList"></div>
+ <div class="df" id="bagFoot">
+  <div class="st"><span data-t="subtotal">Подытог</span><b id="bagSub"></b></div>
+  <p class="note" style="text-align:center;margin:0 0 6px" data-t="ship_calc"></p>
+  <a class="btn full" href="#checkout" id="toCo" data-t="checkout">Оформить заказ</a>
+  <button class="btn ghost full" data-close data-t="cont">Продолжить покупки</button>
+ </div>
+</aside>
+<aside class="drawer left" id="menu" aria-label="Menu">
+ <div class="dh"><a class="logo" href="#home" data-close><svg viewBox="-2 -2 260 84" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M6 4V76H40M56 4H96M58 4V76H96M58 40H91M175 4H141L137 41A23.5 23.5 0 1 1 136 64M247 4H213L209 41A23.5 23.5 0 1 1 208 64"/></svg><span>FINE JEWELRY</span></a><button class="ic" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+ <div class="db mn"><a href="#studs" data-close data-t="nav_j"></a><a href="#guide" data-close data-t="nav_g"></a><a href="#bespoke" data-close data-t="nav_b"></a><a href="#checkout" data-close data-t="checkout"></a></div>
+</aside>
+<div class="modal" id="payModal"><div><h2 data-t="m_h"></h2><p data-t="m_p"></p><div style="display:grid;gap:10px"><button class="btn full" id="demoOrd" data-t="m_ok"></button><button class="btn ghost full" id="mBack" data-t="m_back"></button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const T={
+ru:{ann:"LE55 FINE JEWELRY | ЗАКАЗЫ ПО ВСЕМУ МИРУ",nav_j:"Украшения",nav_g:"О бриллиантах",nav_b:"Индивидуальный заказ",
+hero_h:"Искусство бриллиантов на каждый день",hero_p:"Бриллианты, которые становятся частью вашей истории.",hero_b:"Смотреть коллекцию",
+ph_h:"Бриллианты — это повседневность",ph_1:"LE55 — современный ювелирный бренд для женщин, которые выбирают роскошь без особого повода.",ph_2:"Мы верим, что бриллианты не должны ждать исключительного момента. Они созданы, чтобы сопровождать вас каждый день, подчёркивая индивидуальность, уверенность и естественную элегантность.",
+sel_h:"Избранное LE55",sel_s:"Вне времени. Исключительный блеск.",p_cat:"Серьги",view:"Подробнее",
+p_name:"Классические пусеты с бриллиантами",p_line:"Лабораторные бриллианты · огранка «круг»",
+lab_h:"Лабораторные бриллианты",lab_b:"Подробнее о камнях",
+facts:[["Настоящий бриллиант","Тот же чистый углерод, та же кристаллическая решётка, твёрдость и блеск, что у природного камня."],["Оценка по 4C","Огранка, цвет, чистота и вес в каратах указаны для каждого изделия отдельно."],["Без добычи","Камень выращивают в лаборатории, без горных разработок."]],
+bes_s:"Создано только для вас",bes_p:"Особенные истории заслуживают особенных украшений. LE55 предлагает индивидуальный подбор бриллиантов и создание украшений с учётом ваших пожеланий.",bes_b:"Запросить консультацию",
+b_msg:"Что вы хотите создать?",b_ok:"Заявка собрана. В рабочей версии она уйдёт на почту или в WhatsApp бренда — эту отправку нужно подключить.",
+sample:"Цены, сроки и условия — примерные, для макета.",o_metal:"Металл",o_ct:"Общий вес",o_ct2:"два камня в паре",
+add:"Добавить в корзину",wish:"В избранное",wished:"В избранном",added:"Добавлено в корзину",
+sp:[["Форма","Круг (Round Brilliant)"],["Цвет","D–E"],["Чистота","VVS1–VVS2"],["Сертификат","IGI"],["Застёжка","Винтовая"],["Срок изготовления","10–14 дней"]],
+acc:[["Доставка","Доставляем по Казахстану и в другие страны. Стоимость и срок рассчитываются для вашего адреса при оформлении заказа."],["Возврат и обмен","Условия возврата публикуются в публичной оферте бренда."],["Сертификат","К изделию прилагается сертификат IGI с характеристиками каждого камня."],["Уход","Протирайте мягкой тканью, храните отдельно от других украшений, снимайте перед бассейном и спортом."]],
+metals:{wg:"Белое золото 18K",yg:"Жёлтое золото 18K",rg:"Розовое золото 18K"},
+g_h:"Лабораторный бриллиант — это бриллиант",g_p:"Он состоит из того же углерода и по физическим и оптическим свойствам не отличается от природного. Разница — только в происхождении.",
+c4:[["Cut — огранка","Определяет игру света. Мы используем круглую бриллиантовую огранку с 57 гранями."],["Color — цвет","Шкала от D (абсолютно бесцветный) до Z. D–E — высшие группы."],["Clarity — чистота","Насколько камень свободен от включений. VVS1–VVS2 — включения не видны даже при 10× увеличении опытным глазом."],["Carat — вес","1 карат = 0,2 г. В паре пусет указывается общий вес двух камней."]],
+g_lab:"Лабораторный",g_nat:"Природный",cmp:[["Состав","Углерод","Углерод"],["Твёрдость (Моос)","10","10"],["Сертификация","IGI, GIA","GIA, IGI"],["Происхождение","Лаборатория","Месторождение"]],
+bag_h:"Корзина",subtotal:"Подытог",ship_calc:"Доставка рассчитывается при оформлении",checkout:"Оформить заказ",cont:"Продолжить покупки",empty:"В корзине пока пусто",
+co_h:"Оформление заказа",co_guest:"Регистрация не обязательна.",s1:"Контакты",s2:"Адрес доставки",s3:"Способ доставки",s4:"Оплата",s5:"Ваш заказ",
+f_fn:"Имя",f_ln:"Фамилия",f_ph:"Телефон",f_cn:"Страна",f_ci:"Город",f_zp:"Индекс",f_st:"Улица, дом",f_ap:"Квартира / офис",f_nt:"Комментарий для курьера",
+req:"Заполните это поле",req_em:"Проверьте email",
+sh_kz:["Курьер по Казахстану","Стоимость и срок подтвердит менеджер после оформления"],sh_in:["Международная доставка","Тариф рассчитывается для вашего адреса"],tbc:"Рассчитывается",
+pay_c:"Банковская карта",pay_cs:"Visa, Mastercard, карты банков Казахстана и зарубежные карты",pay_ws:"Если поддерживается вашим устройством",pay_l:"Оплата по ссылке",pay_ls:"Менеджер пришлёт защищённую ссылку",
+pay_sec:"Данные карты вводятся на защищённой странице платёжного провайдера (Freedom Pay или Halyk ePay) и не хранятся на сайте LE55.",
+ship:"Доставка",total:"Итого",pay_b:"Оформить и оплатить",cur:"Валюта списания: KZT (тенге).",contact:"Контакты",address:"Адрес",
+m_h:"Платёжный шлюз не подключён",m_p:"Это прототип. Чтобы принимать оплату, нужен договор с Freedom Pay или Halyk ePay и ключи API. Сейчас можно создать демо-заказ без списания денег.",m_ok:"Создать демо-заказ",m_back:"Назад",
+th_h:"Спасибо за заказ",th_n:"Номер заказа",th_p:"Это демо-заказ: оплата не проводилась, письмо не отправлялось. В рабочей версии заказ появится в админ-панели, а клиент получит подтверждение на email после ответа платёжного провайдера.",
+f_tag:"Украшения с лабораторными бриллиантами. Казахстан.",
+items:n=>n+" "+(n%10==1&&n%100!=11?"изделие":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?"изделия":"изделий"),
+countries:["Казахстан","Россия","Узбекистан","Кыргызстан","ОАЭ","Другая страна"]},
+en:{ann:"LE55 FINE JEWELRY | WORLDWIDE INQUIRIES",nav_j:"Jewelry",nav_g:"Diamond Guide",nav_b:"Bespoke",
+hero_h:"The Art of Everyday Diamonds",hero_p:"Diamonds that become part of your story.",hero_b:"Discover the collection",
+ph_h:"Diamonds are an everyday essential",ph_1:"LE55 is a modern jewelry house for women who choose luxury without waiting for an occasion.",ph_2:"We believe diamonds shouldn't wait for an exceptional moment. They are made to be with you every day — for individuality, confidence and natural elegance.",
+sel_h:"The LE55 Selection",sel_s:"Timeless pieces. Exceptional brilliance.",p_cat:"Earrings",view:"View",
+p_name:"Classic Diamond Stud Earrings",p_line:"Lab-grown diamonds · round brilliant",
+lab_h:"Lab-grown diamonds",lab_b:"Read the Diamond Guide",
+facts:[["A real diamond","The same pure carbon, crystal structure, hardness and fire as a mined stone."],["Graded on the 4Cs","Cut, colour, clarity and carat weight are listed for every piece individually."],["No mining","Each stone is grown in a laboratory, with no excavation."]],
+bes_s:"Created exclusively for you",bes_p:"Special stories deserve special jewelry. LE55 offers personal diamond selection and pieces made to your wishes.",bes_b:"Request a private consultation",
+b_msg:"What would you like to create?",b_ok:"Request ready. In the live version it goes to the brand's email or WhatsApp — that delivery still needs connecting.",
+sample:"Prices, lead times and terms are sample values for this prototype.",o_metal:"Metal",o_ct:"Total carat weight",o_ct2:"two stones per pair",
+add:"Add to bag",wish:"Add to wishlist",wished:"In your wishlist",added:"Added to bag",
+sp:[["Diamond shape","Round Brilliant"],["Color","D–E"],["Clarity","VVS1–VVS2"],["Certification","IGI"],["Closure","Screw back"],["Lead time","10–14 days"]],
+acc:[["Delivery","We ship within Kazakhstan and internationally. Cost and timing are calculated for your address at checkout."],["Returns & exchanges","Return terms are published in the brand's terms of sale."],["Certificate","Each pair comes with an IGI report detailing every stone."],["Care","Wipe with a soft cloth, store apart from other jewelry, remove before swimming and sport."]],
+metals:{wg:"18K White Gold",yg:"18K Yellow Gold",rg:"18K Rose Gold"},
+g_h:"A lab-grown diamond is a diamond",g_p:"It is made of the same carbon and is physically and optically identical to a mined diamond. Only the origin differs.",
+c4:[["Cut","Sets how the stone plays with light. We use the 57-facet round brilliant."],["Color","Graded from D (completely colourless) to Z. D–E are the top grades."],["Clarity","How free the stone is of inclusions. VVS1–VVS2 inclusions are hard for an expert to see even at 10×."],["Carat","1 carat = 0.2 g. For a pair of studs we state the combined weight of both stones."]],
+g_lab:"Lab-grown",g_nat:"Mined",cmp:[["Composition","Carbon","Carbon"],["Hardness (Mohs)","10","10"],["Grading","IGI, GIA","GIA, IGI"],["Origin","Laboratory","Mine"]],
+bag_h:"Shopping bag",subtotal:"Subtotal",ship_calc:"Shipping calculated at checkout",checkout:"Proceed to checkout",cont:"Continue shopping",empty:"Your bag is empty",
+co_h:"Checkout",co_guest:"No account needed.",s1:"Contact information",s2:"Delivery address",s3:"Shipping method",s4:"Payment",s5:"Order review",
+f_fn:"First name",f_ln:"Last name",f_ph:"Phone number",f_cn:"Country",f_ci:"City",f_zp:"Postal code",f_st:"Street address",f_ap:"Apartment / building",f_nt:"Delivery instructions",
+req:"This field is required",req_em:"Check the email address",
+sh_kz:["Courier within Kazakhstan","Cost and timing confirmed by our team after you order"],sh_in:["International shipping","Rate calculated for your address"],tbc:"To be confirmed",
+pay_c:"Bank card",pay_cs:"Visa, Mastercard, Kazakhstan bank cards and international cards",pay_ws:"Where your device supports it",pay_l:"Pay by link",pay_ls:"We send you a secure payment link",
+pay_sec:"Card details are entered on the payment provider's secure page (Freedom Pay or Halyk ePay) and are never stored by LE55.",
+ship:"Shipping",total:"Total",pay_b:"Place order & pay",cur:"You will be charged in KZT (tenge).",contact:"Contact",address:"Address",
+m_h:"Payment gateway not connected",m_p:"This is a prototype. Taking payments needs a contract with Freedom Pay or Halyk ePay and API keys. For now you can create a demo order with no charge.",m_ok:"Create demo order",m_back:"Back",
+th_h:"Thank you",th_n:"Order number",th_p:"This is a demo order: no payment was taken and no email was sent. In the live version the order lands in the admin panel and the client gets an email once the payment provider confirms.",
+f_tag:"Fine jewelry with lab-grown diamonds. Kazakhstan.",
+items:n=>n+" "+(n==1?"item":"items"),
+countries:["Kazakhstan","Russia","Uzbekistan","Kyrgyzstan","UAE","Other country"]}};
+
+const PRICE={"1":690000,"2":1190000,"3":1790000};
+const METAL={wg:["#E4E7EA","#9EA4AA"],yg:["#EBCB82","#B08A3A"],rg:["#EDBBA6","#B37763"]};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let lang=store.get("le55_lang","ru"),cart=store.get("le55_cart",[]),wish=store.get("le55_wish",false);
+let sel={m:"wg",c:"2"};
+const $=s=>document.querySelector(s);
+const t=k=>T[lang][k];
+const fmt=n=>n.toLocaleString("ru-RU").replace(/,/g," ")+" ₸";
+
+/* ---- drawings ---- */
+function gem(cx,cy,r,m){
+ const P=(a,k)=>[cx+r*k*Math.cos(a*Math.PI/180),cy+r*k*Math.sin(a*Math.PI/180)];
+ const pt=p=>p.map(v=>v.toFixed(1)).join(",");
+ const F=["#ffffff","#eef1f4","#dde3e9","#f8fafc","#c7cfd8","#e9edf1"];
+ let s="";
+ const met=METAL[m];
+ s+=`<circle cx="${cx}" cy="${cy}" r="${r*1.07}" fill="${met[0]}" stroke="${met[1]}" stroke-width="${r*.02}"/>`;
+ s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#f4f6f8"/>`;
+ for(let i=0;i<8;i++){
+  const a=22.5+45*i,a2=a+45,as=a+22.5;
+  const tv=P(a,.53),tv2=P(a2,.53),stp=P(as,.8),stn=P(as+45,.8),g=P(a2,1),gs=P(as,1),gl=P(as-22.5,1);
+  s+=`<polygon points="${pt(tv)} ${pt(tv2)} ${pt(stp)}" fill="${F[(i*2)%6]}"/>`;
+  s+=`<polygon points="${pt(tv2)} ${pt(stp)} ${pt(g)} ${pt(stn)}" fill="${F[(i*3+1)%6]}"/>`;
+  s+=`<polygon points="${pt(stp)} ${pt(gs)} ${pt(gl)}" fill="${F[(i+4)%6]}"/>`;
+  s+=`<polygon points="${pt(stp)} ${pt(gs)} ${pt(g)}" fill="${F[(i*5+2)%6]}"/>`;
+ }
+ const tb=[];for(let i=0;i<8;i++)tb.push(pt(P(22.5+45*i,.53)));
+ s+=`<polygon points="${tb.join(" ")}" fill="#fbfcfd" stroke="#b7c0c9" stroke-width="${r*.008}"/>`;
+ s+=`<g stroke="#b7c0c9" stroke-width="${r*.008}" fill="none">`;
+ for(let i=0;i<8;i++){const a=22.5+45*i,as=a+22.5;s+=`<path d="M${pt(P(a,.53))}L${pt(P(as-45,.8))}M${pt(P(a,.53))}L${pt(P(as,.8))}M${pt(P(as,.8))}L${pt(P(as,1))}M${pt(P(as,.8))}L${pt(P(as-22.5,1))}M${pt(P(as,.8))}L${pt(P(as+22.5,1))}M${pt(P(a,.53))}L${pt(P(a,1))}"/>`}
+ s+=`</g><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#a9b2bb" stroke-width="${r*.012}"/>`;
+ s+=`<path d="M${cx-r*.25} ${cy-r*.32}l${r*.1} ${r*.06}" stroke="#fff" stroke-width="${r*.04}" stroke-linecap="round"/>`;
+ for(const a of [45,135,225,315]){const p=P(a,.98);s+=`<ellipse cx="${p[0]}" cy="${p[1]}" rx="${r*.13}" ry="${r*.15}" transform="rotate(${a+90} ${p[0]} ${p[1]})" fill="${met[0]}" stroke="${met[1]}" stroke-width="${r*.02}"/>`}
+ return s;
+}
+function side(cx,cy,r,m){
+ const met=METAL[m];const top=cy-r*.36,g=cy,tip=cy+r*.9;
+ let s=`<rect x="${cx-r*.07}" y="${tip-r*.1}" width="${r*.14}" height="${r*1.3}" fill="${met[0]}" stroke="${met[1]}" stroke-width="2"/>`;
+ s+=`<path d="M${cx-r*.9} ${g+r*.12}L${cx} ${tip+r*.05}L${cx+r*.9} ${g+r*.12}" fill="none" stroke="${met[1]}" stroke-width="${r*.05}"/>`;
+ s+=`<polygon points="${cx-r} ${g},${cx-r*.55} ${top},${cx+r*.55} ${top},${cx+r} ${g}" fill="#f6f8fa" stroke="#a9b2bb" stroke-width="2"/>`;
+ s+=`<polygon points="${cx-r} ${g},${cx+r} ${g},${cx} ${tip}" fill="#e7ebef" stroke="#a9b2bb" stroke-width="2"/>`;
+ s+=`<g stroke="#bcc4cc" stroke-width="1.5" fill="none"><path d="M${cx-r*.55} ${top}L${cx-r*.35} ${g}L${cx} ${top}L${cx+r*.35} ${g}L${cx+r*.55} ${top}M${cx-r*.75} ${(top+g)/2}L${cx-r} ${g}M${cx-r*.35} ${g}L${cx} ${tip}L${cx+r*.35} ${g}M${cx-r*.7} ${g}L${cx} ${tip}L${cx+r*.7} ${g}"/></g>`;
+ for(const d of [-1,1])s+=`<path d="M${cx+d*r*.98} ${g+r*.25}L${cx+d*r*.95} ${g-r*.05}Q${cx+d*r*.85} ${top-r*.02} ${cx+d*r*.6} ${top+r*.06}" fill="none" stroke="${met[0]}" stroke-width="${r*.12}" stroke-linecap="round"/><path d="M${cx+d*r*.98} ${g+r*.25}L${cx+d*r*.95} ${g-r*.05}Q${cx+d*r*.85} ${top-r*.02} ${cx+d*r*.6} ${top+r*.06}" fill="none" stroke="${met[1]}" stroke-width="1.5"/>`;
+ return s;
+}
+const svg=(w,h,bg,inner)=>`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" role="img"><rect width="${w}" height="${h}" fill="${bg}"/>${inner}</svg>`;
+const sz=c=>({"1":1,"2":1.18,"3":1.33})[c];
+const shadow=(cx,cy,r)=>`<ellipse cx="${cx+r*.12}" cy="${cy+r*.2}" rx="${r*1.12}" ry="${r*1.08}" fill="#000" opacity=".05"/>`;
+const views=(m,c)=>{const k=sz(c);return[
+ svg(800,800,"#F2F3F4",shadow(400-(140*k+20),400,125*k)+gem(400-(140*k+20),400,125*k,m)+shadow(400+(140*k+20),400,125*k)+gem(400+(140*k+20),400,125*k,m)),
+ svg(800,800,"#EEF0F2",shadow(400,400,270)+gem(400,400,270,m)),
+ svg(800,800,"#F5F6F7",side(400,330,200*k,m))]};
+const thumb=(m,c)=>svg(200,200,"#F2F3F4",gem(100,100,58*sz(c),m));
+
+/* ---- i18n ---- */
+function applyLang(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-t]").forEach(e=>{const v=t(e.dataset.t);if(typeof v==="string")e.textContent=v});
+ $("#langBtn").innerHTML=lang==="ru"?"<b>RU</b>&nbsp;<i>EN</i>":"<i>RU</i>&nbsp;<b>EN</b>";
+ $("#facts").innerHTML=t("facts").map((f,i)=>`<div><div class="n">0${i+1}</div><h3></h3><p></p></div>`).join("");
+ [...$("#facts").children].forEach((d,i)=>{d.querySelector("h3").textContent=t("facts")[i][0];d.querySelector("p").textContent=t("facts")[i][1]});
+ $("#c4").innerHTML=t("c4").map(()=>`<div><b></b><p></p></div>`).join("");
+ [...$("#c4").children].forEach((d,i)=>{d.querySelector("b").textContent=t("c4")[i][0];d.querySelector("p").textContent=t("c4")[i][1]});
+ $("#cmpB").innerHTML=t("cmp").map(r=>"<tr>"+r.map(x=>`<td>${x}</td>`).join("")+"</tr>").join("");
+ $("#specs").innerHTML=t("sp").map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("");
+ $("#accs").innerHTML=t("acc").map(r=>`<details><summary>${r[0]}</summary><p>${r[1]}</p></details>`).join("");
+ const cn=$("#cn"),cv=cn.selectedIndex<0?0:cn.selectedIndex;
+ cn.innerHTML=t("countries").map((c,i)=>`<option value="${i}">${c}</option>`).join("");cn.selectedIndex=cv;
+ renderPDP();renderBag();renderCO();
+}
+
+/* ---- product ---- */
+function renderPDP(){
+ $("#metals").innerHTML=Object.keys(METAL).map(k=>`<button class="chip${sel.m===k?" on":""}" data-m="${k}" aria-label="${t("metals")[k]}"><span class="sw" style="background:${METAL[k][0]}"></span>${t("metals")[k].replace(" 18K","")}</button>`).join("");
+ $("#carats").innerHTML=Object.keys(PRICE).map(c=>`<button class="chip${sel.c===c?" on":""}" data-c="${c}">${c}.00 ct</button>`).join("");
+ $("#mName").textContent=t("metals")[sel.m];
+ $("#pSub").textContent=`${t("metals")[sel.m]} · ${lang==="ru"?"Лабораторные бриллианты":"Lab-Grown Diamonds"} · ${sel.c}.00 ct`;
+ $("#pPrice").textContent=fmt(PRICE[sel.c]);
+ $("#featPrice").textContent=(lang==="ru"?"от ":"from ")+fmt(PRICE["1"]);
+ const v=views(sel.m,sel.c);
+ $("#track").innerHTML=v.map((s,i)=>`<div class="slide" data-i="${i}">${s}</div>`).join("");
+ $("#dots").innerHTML=v.map((s,i)=>`<button data-d="${i}" class="${i?"":"on"}" aria-label="${i+1}"></button>`).join("");
+ $("#wishBtn").textContent=wish?t("wished"):t("wish");
+ $("#wishTop").classList.toggle("on",wish);$("#wishN").textContent=wish?"1":"";
+}
+$("#metals").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(b){sel.m=b.dataset.m;renderPDP()}});
+$("#carats").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){sel.c=b.dataset.c;renderPDP()}});
+const tr=$("#track");
+const go=i=>{const s=tr.children[i];if(s)tr.scrollTo({left:s.offsetLeft,behavior:"smooth"})};
+const cur=()=>Math.round(tr.scrollLeft/tr.clientWidth);
+tr.addEventListener("scroll",()=>{const c=cur();[...$("#dots").children].forEach((d,i)=>d.classList.toggle("on",i===c))});
+$("#dots").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(b)go(+b.dataset.d)});
+$("#prev").onclick=()=>go(Math.max(0,cur()-1));$("#next").onclick=()=>go(Math.min(tr.children.length-1,cur()+1));
+tr.addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(cur()+1);if(e.key==="ArrowLeft")go(cur()-1)});tr.tabIndex=0;
+tr.addEventListener("click",e=>{const s=e.target.closest(".slide");if(!s)return;$("#zoomIn").innerHTML=views(sel.m,sel.c)[+s.dataset.i];$("#zoom").classList.add("on")});
+$("#zoomX").onclick=()=>$("#zoom").classList.remove("on");
+
+/* ---- wishlist ---- */
+const toggleWish=()=>{wish=!wish;store.set("le55_wish",wish);renderPDP();toast(wish?t("wished"):t("wish"))};
+$("#wishBtn").onclick=toggleWish;
+$("#wishTop").onclick=()=>{location.hash="studs"};
+
+/* ---- cart ---- */
+const save=()=>store.set("le55_cart",cart);
+const count=()=>cart.reduce((a,i)=>a+i.q,0);
+const sub=()=>cart.reduce((a,i)=>a+PRICE[i.c]*i.q,0);
+$("#addBtn").onclick=()=>{const f=cart.find(i=>i.m===sel.m&&i.c===sel.c);if(f)f.q++;else cart.push({m:sel.m,c:sel.c,q:1});save();renderBag();renderCO();open("#bag")};
+function renderBag(){
+ $("#bagN").textContent=count()||"";
+ $("#bagCount").textContent=t("items")(count());
+ $("#bagFoot").style.display=cart.length?"":"none";
+ $("#bagList").innerHTML=cart.length?cart.map((i,k)=>`<div class="bi"><div class="th">${thumb(i.m,i.c)}</div><div><h3>${t("p_name")}</h3><small>${t("metals")[i.m]}</small><small>${i.c}.00 ct · D–E · VVS1–VVS2</small><div class="pr">${fmt(PRICE[i.c])}</div><div class="qty"><button data-q="-1" data-k="${k}" aria-label="−">−</button><span>${i.q}</span><button data-q="1" data-k="${k}" aria-label="+">+</button></div></div><button class="rm" data-r="${k}" aria-label="Remove">✕</button></div>`).join(""):`<div style="padding:50px 0;text-align:center"><p style="font-family:var(--serif);font-size:22px">${t("empty")}</p><a class="btn ghost" href="#studs" data-close>${t("hero_b")}</a></div>`;
+ $("#bagSub").textContent=fmt(sub());
+}
+$("#bagList").addEventListener("click",e=>{
+ const q=e.target.closest("[data-q]"),r=e.target.closest("[data-r]");
+ if(q){const it=cart[+q.dataset.k];it.q=Math.max(0,it.q+ +q.dataset.q);if(!it.q)cart.splice(+q.dataset.k,1)}
+ else if(r)cart.splice(+r.dataset.r,1);else return;
+ save();renderBag();renderCO();
+});
+
+/* ---- drawers ---- */
+function open(id){$(id).classList.add("on");$("#scrim").classList.add("on")}
+function close(){document.querySelectorAll(".drawer").forEach(d=>d.classList.remove("on"));$("#scrim").classList.remove("on")}
+$("#bagBtn").onclick=()=>open("#bag");$("#menuBtn").onclick=()=>open("#menu");$("#scrim").onclick=close;
+document.addEventListener("click",e=>{if(e.target.closest("[data-close]"))close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){close();$("#zoom").classList.remove("on");$("#payModal").classList.remove("on")}});
+$("#langBtn").onclick=()=>{lang=lang==="ru"?"en":"ru";store.set("le55_lang",lang);applyLang()};
+let tt;function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),1800)}
+
+/* ---- checkout ---- */
+const kz=()=>$("#cn").value==="0";
+function renderCO(){
+ const sh=kz()?t("sh_kz"):t("sh_in");
+ $("#ship").innerHTML=`<label class="radio"><input type="radio" name="sh" checked><span><b>${sh[0]}</b><small>${sh[1]}</small><span class="r">${t("tbc")}</span></span></label>`;
+ $("#coItems").innerHTML=cart.length?cart.map(i=>`<div class="li"><div class="th">${thumb(i.m,i.c)}</div><div>${t("p_name")}<small>${t("metals")[i.m]} · ${i.c}.00 ct</small><small>× ${i.q}</small></div><div>${fmt(PRICE[i.c]*i.q)}</div></div>`).join(""):`<p class="note">${t("empty")}</p>`;
+ $("#coTot").innerHTML=`<div><span>${t("subtotal")}</span><span>${fmt(sub())}</span></div><div><span>${t("ship")}</span><span>${t("tbc")}</span></div><div class="big"><span>${t("total")}</span><span>${fmt(sub())}</span></div>`;
+ const v=id=>$(id).value.trim();
+ const nm=[v("#fn"),v("#ln")].filter(Boolean).join(" "),ct=[v("#em"),v("#ph")].filter(Boolean).join(" · ");
+ const ad=[v("#st"),v("#ap"),v("#ci"),v("#zp"),$("#cn").selectedOptions[0]?.textContent].filter(Boolean).join(", ");
+ const rv=$("#coRev");rv.innerHTML="";
+ if(nm||ct){const d=document.createElement("div");d.textContent=t("contact")+": "+[nm,ct].filter(Boolean).join(" · ");rv.append(d)}
+ if(v("#st")||v("#ci")){const d=document.createElement("div");d.textContent=t("address")+": "+ad;rv.append(d)}
+ $("#payBtn").disabled=!cart.length;$("#payBtn").style.opacity=cart.length?1:.35;
+}
+$("#coForm").addEventListener("input",renderCO);$("#cn").addEventListener("change",renderCO);
+function validate(form){
+ let first=null;
+ form.querySelectorAll("[required]").forEach(i=>{
+  const bad=!i.value.trim()||(i.type==="email"&&!/^\S+@\S+\.\S+$/.test(i.value));
+  i.closest(".fld").classList.toggle("err",bad);if(bad&&!first)first=i;
+ });
+ if(first)first.focus();return !first;
+}
+$("#payBtn").onclick=()=>{if(validate($("#coForm")))$("#payModal").classList.add("on")};
+$("#mBack").onclick=()=>$("#payModal").classList.remove("on");
+$("#demoOrd").onclick=()=>{
+ $("#payModal").classList.remove("on");
+ $("#ordNo").textContent="LE55-"+String(Date.now()).slice(-6);
+ cart=[];save();renderBag();renderCO();$("#coForm").reset();location.hash="thanks";
+};
+$("#besForm").addEventListener("submit",e=>{e.preventDefault();if(validate(e.target))$("#besOk").classList.add("on")});
+
+/* ---- routing ---- */
+const routes=["home","studs","guide","bespoke","checkout","thanks"];
+function route(){
+ let r=location.hash.slice(1);if(!routes.includes(r))r="home";
+ if(r==="thanks"&&!$("#ordNo").textContent)r="home";
+ document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+r));
+ close();window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+
+$("#heroPic").innerHTML=svg(800,800,"#EEF0F2",shadow(470,430,300)+gem(470,430,300,"wg"));
+$("#featPic").innerHTML=views("wg","2")[0];
+applyLang();route();
+}
+</script>
+</body>
+</html>
